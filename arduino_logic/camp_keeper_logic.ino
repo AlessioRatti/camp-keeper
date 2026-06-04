@@ -1,10 +1,14 @@
 /*
- * CampKeeper - RFID Directional Logic
+ * CampKeeper - RFID Directional Logic (prototype)
  * Board: Arduino Mega 2560
- * * This script manages two separate SparkFun M6E Nano UHF RFID readers.
- * It polls both readers to detect the same EPC (Electronic Product Code) tag.
- * Based on which antenna detects the tag first and last, it determines 
- * if the equipment is leaving the warehouse or returning.
+ *
+ * NOTE: This sketch is a prototype / skeleton implementation.
+ * It outlines the dual-reader directional logic but does not yet
+ * include a fully working tag polling and sequence evaluation flow.
+ *
+ * This code manages two separate SparkFun M6E Nano UHF RFID readers.
+ * It polls both readers to detect the same EPC (Electronic Product Code) tag
+ * and determines whether equipment is leaving or returning.
  */
 
 #include <SparkFun_UHF_RFID_Reader.h>
