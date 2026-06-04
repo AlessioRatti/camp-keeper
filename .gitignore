@@ -1,0 +1,52 @@
+# =========================
+# Security & API Keys
+# =========================
+credentials.json
+*.pem
+*.key
+.env
+
+# =========================
+# Databases & Local Logs
+# =========================
+*.db
+*.sqlite3
+*.log
+
+# =========================
+# Python / Raspberry Pi
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# =========================
+# Arduino / Microcontroller
+# =========================
+# Ignore build directories if using Arduino CLI or VSCode/PlatformIO
+build/
+.pio/
+*.hex
+*.elf
+*.bin
+
+# =========================
+# OS Generated Files
+# =========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# =========================
+# IDE & Editor Folders
+# =========================
+.vscode/
+.idea/
