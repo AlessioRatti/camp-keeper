@@ -4,17 +4,19 @@ Reads directional RFID data from the Arduino Mega over USB,
 logs it to a local SQLite database, and updates a Google Sheet.
 """
 
+import os
 import serial
 import json
 import sqlite3
 import datetime
-# import gspread 
+# import gspread
 # from google.oauth2.service_account import Credentials
 
 # Configuration
-SERIAL_PORT = '/dev/ttyACM0'  # Default USB port for Arduino on Raspberry Pi
+SERIAL_PORT = os.environ.get('CAMPKEEPER_SERIAL_PORT', '/dev/ttyACM0')
 BAUD_RATE = 115200
-# SHEET_ID = 'your_google_sheet_id_here'
+SHEET_ID = os.environ.get('CAMPKEEPER_GOOGLE_SHEET_ID', 'your_google_sheet_id_here')
+CREDENTIALS_FILE = os.environ.get('CAMPKEEPER_GOOGLE_CREDENTIALS_FILE', 'credentials.json')
 
 def setup_database():
     """Initializes the local SQLite database for offline backup."""
@@ -35,11 +37,11 @@ def setup_database():
 def sync_to_google_sheets(epc, direction):
     """SKELETON: Function to update the Google Sheet."""
     # scopes = ['https://www.googleapis.com/auth/spreadsheets']
-    # creds = Credentials.from_service_account_file('credentials.json', scopes=scopes)
+    # creds = Credentials.from_service_account_file(CREDENTIALS_FILE, scopes=scopes)
     # client = gspread.authorize(creds)
     # sheet = client.open_by_key(SHEET_ID).sheet1
     # sheet.append_row([str(datetime.datetime.now()), epc, direction])
-    print(f"[Cloud Sync] Tag {epc} marked as {direction} in Google Sheets.")
+    print(f"[Cloud Sync] Tag {epc} marked as {direction} in Google Sheets using {CREDENTIALS_FILE}.")
 
 def main():
     print("CampKeeper Backend Initializing...")
